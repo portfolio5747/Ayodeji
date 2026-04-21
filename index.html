@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akinsanya Olajide Ayodeji</title>
+
+<style>
+  :root {
+    --sky: #0EA5E9; --cobalt: #0369A1; --deep: #0C4A6E;
+    --ink: #041520; --light-sky: #BAE6FD;
+    --gold: #F59E0B; --gold-light: #FDE68A;
+    --white: #FFFFFF; --text-muted: #94A3B8;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Arial, Helvetica, sans-serif; background: var(--ink); color: var(--white); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 0.8rem 1rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(4,21,32,0.97);
+    border-bottom: 1px solid rgba(14,165,233,0.15);
+    gap: 0.8rem;
+  }
+  .nav-logo { font-family: Georgia, 'Times New Roman', serif; font-size: 0.8rem; font-weight: 700; color: var(--light-sky); letter-spacing: 0.15em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 0.8rem; list-style: none; overflow-x: auto; -webkit-overflow-scrolling: touch; flex-wrap: nowrap; padding-bottom: 2px; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(186,230,253,0.8); text-decoration: none; font-weight: 700; white-space: nowrap; }
+  .nav-links a:hover { color: var(--white); }
+
+  #hero {
+    min-height: 100vh; position: relative;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 7rem 2rem 4rem;
+    background: linear-gradient(135deg, #041520 0%, #0a2d44 50%, #0d3d60 100%);
+    overflow: hidden;
+  }
+  .orb { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
+  .orb-1 { width: 500px; height: 500px; background: rgba(3,105,161,0.3); top: -150px; right: -100px; }
+  .orb-2 { width: 300px; height: 300px; background: rgba(14,165,233,0.15); bottom: -80px; left: -50px; }
+
+  .hero-content { position: relative; z-index: 2; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(14,165,233,0.12); border: 1px solid rgba(14,165,233,0.35);
+    border-radius: 100px; padding: 0.4rem 1rem;
+    font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--light-sky); margin-bottom: 1.5rem; display: inline-flex;
+  }
+  .dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; display: inline-block; }
+
+  .hero-name {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(2.4rem, 8vw, 4.5rem);
+    font-weight: 900; line-height: 1.05;
+    color: #FFFFFF;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 20px rgba(14,165,233,0.3);
+  }
+  .hero-name .highlight {
+    color: var(--sky);
+    display: block;
+  }
+
+  .hero-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(1rem, 3.5vw, 1.3rem);
+    font-style: italic; font-weight: 400;
+    color: rgba(186,230,253,0.9);
+    margin-bottom: 2rem; line-height: 1.7;
+  }
+
+  .hero-photo {
+    width: 180px; height: 210px;
+    border-radius: 4px; object-fit: cover; object-position: top;
+    border: 2px solid rgba(14,165,233,0.4);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    margin-bottom: 2rem; display: block;
+  }
+
+  .hero-cta { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .btn-primary {
+    padding: 0.85rem 1.8rem;
+    background: linear-gradient(135deg, var(--sky), var(--cobalt));
+    color: white; border: none; border-radius: 3px;
+    font-size: 0.75rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; display: inline-block;
+    box-shadow: 0 4px 20px rgba(14,165,233,0.4);
+  }
+  .btn-outline {
+    padding: 0.85rem 1.8rem; background: transparent;
+    color: var(--light-sky); border: 1px solid rgba(14,165,233,0.5); border-radius: 3px;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-gold {
+    padding: 0.85rem 1.8rem;
+    background: linear-gradient(135deg, var(--gold), #D97706);
+    color: #041520; border: none; border-radius: 3px;
+    font-size: 0.75rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; display: inline-block;
+    box-shadow: 0 4px 20px rgba(245,158,11,0.4);
+  }
+
+  .hero-stats { display: flex; gap: 2rem; }
+  .stat-num { font-family: Georgia, 'Times New Roman', serif; font-size: 1.6rem; font-weight: 700; color: var(--sky); line-height: 1; }
+  .stat-label { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.3rem; }
+
+  section { padding: 5rem 0; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+  .section-label { font-size: 0.65rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--sky); font-weight: 700; display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.7rem; }
+  .section-label::before { content: ''; width: 25px; height: 1px; background: var(--sky); flex-shrink: 0; }
+  .section-title { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: 700; color: var(--white); line-height: 1.2; margin-bottom: 1.2rem; }
+  .divider { width: 50px; height: 2px; background: linear-gradient(90deg, var(--sky), transparent); margin: 1.2rem 0; }
+
+  /* ABOUT */
+  #about { background: linear-gradient(180deg, var(--ink) 0%, #061d2f 100%); }
+  .about-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; }
+  @media(min-width:768px) { .about-grid { grid-template-columns: 1fr 1.4fr; gap: 4rem; } }
+  .mission-block { background: rgba(14,165,233,0.07); border: 1px solid rgba(14,165,233,0.2); border-radius: 4px; padding: 1.8rem; margin-top: 1.5rem; }
+  .mission-label { font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 0.8rem; }
+  .mission-text { font-family: Georgia, 'Times New Roman', serif; font-size: 1.1rem; font-style: italic; color: var(--light-sky); line-height: 1.85; }
+  .about-bio p { font-size: 0.97rem; line-height: 1.9; color: rgba(186,230,253,0.82); margin-bottom: 1.1rem; }
+  .about-bio p:first-child { font-family: Georgia, 'Times New Roman', serif; font-size: 1.2rem; font-weight: 600; color: var(--light-sky); }
+
+  /* BOOK */
+  #book { background: linear-gradient(135deg, #061d2f 0%, #0a1f30 100%); }
+  .book-inner { display: grid; grid-template-columns: 1fr; gap: 3rem; }
+  @media(min-width:768px) { .book-inner { grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: center; } }
+  .book-cover {
+    background: linear-gradient(145deg, #0d3550, #0a2540);
+    border: 1px solid rgba(245,158,11,0.3); border-radius: 6px; padding: 2.5rem 1.8rem;
+    text-align: center; position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(245,158,11,0.06);
+  }
+  .book-cover::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold), transparent, var(--gold)); border-radius: 6px 6px 0 0; }
+  .book-cover-icon { font-size: 3rem; margin-bottom: 1.2rem; display: block; }
+  .book-coming { font-size: 0.62rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); font-weight: 700; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); border-radius: 100px; padding: 0.3rem 1rem; display: inline-block; margin-bottom: 1rem; }
+  .book-title-text { font-family: Georgia, 'Times New Roman', serif; font-size: 1.15rem; font-weight: 900; color: var(--white); line-height: 1.35; margin-bottom: 0.8rem; }
+  .book-title-text span { color: var(--gold); }
+  .book-tagline-text { font-family: Georgia, 'Times New Roman', serif; font-size: 0.92rem; font-style: italic; color: rgba(186,230,253,0.75); line-height: 1.6; }
+  .book-author { margin-top: 1.2rem; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+  .book-desc { font-family: Georgia, 'Times New Roman', serif; font-size: 1.1rem; line-height: 1.9; color: rgba(186,230,253,0.85); margin-bottom: 1.3rem; font-style: italic; }
+  .book-desc strong { color: var(--white); font-style: normal; }
+  .book-notify { margin-top: 1.8rem; }
+  .book-notify p { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.7rem; }
+
+  /* WRITINGS */
+  #work { background: var(--ink); }
+  .work-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+  @media(min-width:768px) { .work-grid { grid-template-columns: repeat(2, 1fr); } }
+  .work-card { background: rgba(14,165,233,0.05); border: 1px solid rgba(14,165,233,0.12); border-radius: 4px; overflow: hidden; }
+  .work-card-top { background: linear-gradient(135deg, rgba(3,105,161,0.25), rgba(14,165,233,0.12)); padding: 1.8rem 1.6rem 1.3rem; border-bottom: 1px solid rgba(14,165,233,0.1); }
+  .work-number { font-family: Georgia, 'Times New Roman', serif; font-size: 2rem; font-weight: 700; color: rgba(14,165,233,0.22); line-height: 1; margin-bottom: 0.4rem; }
+  .work-title { font-family: Georgia, 'Times New Roman', serif; font-size: 1.15rem; font-weight: 700; color: var(--white); line-height: 1.35; }
+  .work-card-body { padding: 1.3rem 1.6rem; }
+  .work-excerpt { font-size: 0.87rem; line-height: 1.85; color: rgba(186,230,253,0.72); }
+  .work-meta { display: flex; gap: 0.6rem; padding: 0.9rem 1.6rem; border-top: 1px solid rgba(14,165,233,0.08); flex-wrap: wrap; }
+  .work-tag { font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sky); background: rgba(14,165,233,0.1); padding: 0.28rem 0.7rem; border-radius: 100px; }
+
+  /* SKILLS */
+  #skills { background: linear-gradient(180deg, #061d2f 0%, var(--ink) 100%); }
+  .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 2.5rem; }
+  @media(min-width:768px) { .skills-grid { grid-template-columns: repeat(3, 1fr); } }
+  .skill-card { background: rgba(14,165,233,0.05); border: 1px solid rgba(14,165,233,0.13); border-radius: 4px; padding: 1.3rem; }
+  .skill-icon { font-size: 1.3rem; margin-bottom: 0.6rem; }
+  .skill-name { font-weight: 700; font-size: 0.87rem; color: var(--white); margin-bottom: 0.3rem; }
+  .skill-type { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+
+  /* SERVICES */
+  #services { background: var(--ink); }
+  .services-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+  @media(min-width:768px) { .services-grid { grid-template-columns: 1fr 1fr; } }
+  .service-card { background: rgba(14,165,233,0.05); border: 1px solid rgba(14,165,233,0.13); border-radius: 4px; padding: 2rem; position: relative; }
+  .service-num { font-family: Georgia, 'Times New Roman', serif; font-size: 2.5rem; font-weight: 700; color: rgba(14,165,233,0.1); position: absolute; top: 1rem; right: 1.2rem; line-height: 1; }
+  .service-icon { font-size: 1.3rem; margin-bottom: 1.2rem; }
+  .service-title { font-family: Georgia, 'Times New Roman', serif; font-size: 0.95rem; font-weight: 600; color: var(--white); margin-bottom: 0.4rem; }
+  .service-role { font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sky); margin-bottom: 0.9rem; }
+  .service-desc { font-size: 0.9rem; line-height: 1.85; color: rgba(186,230,253,0.72); }
+  .full-width { grid-column: 1 / -1; }
+
+  /* CONTACT */
+  #contact { background: linear-gradient(180deg, #061d2f 0%, var(--ink) 100%); }
+  .contact-inner { text-align: center; max-width: 700px; margin: 0 auto; }
+  .contact-inner .section-label { justify-content: center; }
+  .contact-subtitle { font-family: Georgia, 'Times New Roman', serif; font-size: 1.05rem; font-style: italic; color: rgba(186,230,253,0.72); margin-bottom: 2.5rem; line-height: 1.7; }
+  .contact-cards { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 2.5rem; }
+  @media(min-width:500px) { .contact-cards { grid-template-columns: repeat(2,1fr); } }
+  .contact-card { background: rgba(14,165,233,0.07); border: 1px solid rgba(14,165,233,0.18); border-radius: 4px; padding: 1.3rem; text-decoration: none; display: block; }
+  .contact-card-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+  .contact-card-label { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sky); margin-bottom: 0.35rem; font-weight: 700; }
+  .contact-card-value { font-size: 0.82rem; color: var(--light-sky); word-break: break-all; }
+  .contact-buttons { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
+
+  footer { background: var(--ink); border-top: 1px solid rgba(14,165,233,0.12); padding: 1.8rem 2rem; text-align: center; }
+  .footer-name { font-family: Georgia, 'Times New Roman', serif; font-size: 0.72rem; color: rgba(186,230,253,0.5); letter-spacing: 0.13em; margin-bottom: 0.4rem; }
+  .footer-copy { font-size: 0.68rem; color: rgba(186,230,253,0.28); }
+
+  .reveal { opacity: 1; transform: none; }
+  .js-loaded .reveal { opacity: 0; transform: translateY(25px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .js-loaded .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+<!-- SPLASH SCREEN -->
+<div id="splash" style="position:fixed; inset:0; z-index:9999; background:linear-gradient(135deg, #041520 0%, #0a2d44 50%, #0d3d60 100%); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2rem; text-align:center; cursor:pointer;">
+  <div style="position:absolute; inset:0; background-image:linear-gradient(rgba(14,165,233,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(14,165,233,0.04) 1px,transparent 1px); background-size:60px 60px; pointer-events:none;"></div>
+  <div style="position:absolute; width:500px; height:500px; background:rgba(3,105,161,0.22); border-radius:50%; filter:blur(90px); top:-150px; right:-100px; animation:sOrb1 8s ease-in-out infinite;"></div>
+  <div style="position:absolute; width:300px; height:300px; background:rgba(14,165,233,0.12); border-radius:50%; filter:blur(80px); bottom:-80px; left:-50px; animation:sOrb2 6s ease-in-out infinite;"></div>
+  <div style="position:relative; z-index:1; animation:sIn 1s ease both;">
+    <div style="width:60px; height:1px; background:linear-gradient(90deg,transparent,#F59E0B,transparent); margin:0 auto 2rem;"></div>
+    <div style="width:85px; height:85px; border-radius:50%; background:rgba(14,165,233,0.1); border:1px solid rgba(14,165,233,0.35); display:flex; align-items:center; justify-content:center; margin:0 auto 2rem; box-shadow:0 0 40px rgba(14,165,233,0.15);">
+      <span style="font-family:'Cinzel',Georgia,serif; font-size:1.3rem; font-weight:700; color:#BAE6FD; letter-spacing:0.1em;">AOA</span>
+    </div>
+    <div style="font-family:'Cinzel',Georgia,serif; font-size:clamp(1.8rem,7vw,3rem); font-weight:900; color:#FFFFFF; line-height:1.05; margin-bottom:0.2rem;">Akinsanya Olajide</div>
+    <div style="font-family:'Cinzel',Georgia,serif; font-size:clamp(1.8rem,7vw,3rem); font-weight:900; color:#0EA5E9; line-height:1.05; margin-bottom:1.5rem;">Ayodeji</div>
+    <div style="width:40px; height:1px; background:rgba(14,165,233,0.4); margin:0 auto 1.5rem;"></div>
+    <p style="font-family:'Cormorant Garamond',Georgia,serif; font-size:0.95rem; font-style:italic; color:rgba(186,230,253,0.85); line-height:1.85; max-width:300px; margin:0 auto 2.5rem;">Raising Minstrels to Host His Presence,<br>Restoring Youth to Their Identity in Christ</p>
+    <div onclick="enterPortfolio()" style="display:inline-flex; align-items:center; gap:0.6rem; border:1px solid rgba(14,165,233,0.4); background:rgba(14,165,233,0.08); padding:0.85rem 2.2rem; border-radius:2px; font-family:'Lato',Arial,sans-serif; font-size:0.65rem; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:#BAE6FD; cursor:pointer; animation:sTap 2s ease-in-out infinite;">&#x2192;&nbsp; Tap to Enter</div>
+    <div style="width:60px; height:1px; background:linear-gradient(90deg,transparent,#F59E0B,transparent); margin:2rem auto 0;"></div>
+  </div>
+</div>
+<style>
+  @keyframes sIn { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:none;} }
+  @keyframes sOrb1 { 0%,100%{transform:scale(1);} 50%{transform:scale(1.1);} }
+  @keyframes sOrb2 { 0%,100%{transform:scale(1);} 50%{transform:scale(1.12);} }
+  @keyframes sTap { 0%,100%{box-shadow:0 0 0 0 rgba(14,165,233,0.25);} 50%{box-shadow:0 0 0 10px rgba(14,165,233,0);} }
+  #splash.fade-out { animation:sFade 0.6s ease forwards; }
+  @keyframes sFade { to{opacity:0;visibility:hidden;} }
+</style>
+<script>
+  function enterPortfolio() {
+    var s = document.getElementById('splash');
+    s.classList.add('fade-out');
+    setTimeout(function(){ s.style.display='none'; }, 600);
+  }
+</script>
+
+
+
+
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">A. O. Ayodeji</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#book">Book</a></li>
+    <li><a href="#work">Writings</a></li>
+    <li><a href="#ghostwriting">Ghostwriting</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#works">My Works</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#services">Ministry</a></li>
+    <li><a href="#newsletter">Newsletter</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="min-height:100vh; position:relative; display:flex; flex-direction:column; justify-content:center; background:linear-gradient(135deg, #041520 0%, #071e30 40%, #0a2d44 100%); overflow:hidden; padding:8rem 0 4rem;">
+  <div style="position:absolute; inset:0; background-image:linear-gradient(rgba(14,165,233,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(14,165,233,0.04) 1px,transparent 1px); background-size:65px 65px; pointer-events:none;"></div>
+  <div style="position:absolute; width:650px; height:650px; background:rgba(3,105,161,0.18); border-radius:50%; filter:blur(100px); top:-200px; right:-150px; animation:pulse1 9s ease-in-out infinite;"></div>
+  <div style="position:absolute; width:400px; height:400px; background:rgba(14,165,233,0.1); border-radius:50%; filter:blur(90px); bottom:-100px; left:-80px; animation:pulse2 7s ease-in-out infinite;"></div>
+  <div style="position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, transparent, rgba(14,165,233,0.4), rgba(245,158,11,0.3), transparent);"></div>
+
+  <div class="container" style="position:relative; z-index:2;">
+    <div style="display:inline-flex; align-items:center; gap:0.7rem; background:rgba(14,165,233,0.08); border:1px solid rgba(14,165,233,0.25); border-radius:100px; padding:0.45rem 1.2rem; margin-bottom:2rem;">
+      <span style="width:6px; height:6px; background:#F59E0B; border-radius:50%; animation:blink 2s infinite; display:inline-block; flex-shrink:0;"></span>
+      <span style="font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:#BAE6FD; font-weight:700;">Faith-Based Writer &amp; Coach to Prophetic Minstrels</span>
+    </div>
+
+    <div style="margin-bottom:0.5rem;">
+      <div style="font-family:'Cinzel',Georgia,serif; font-size:clamp(0.7rem,2vw,0.85rem); font-weight:400; color:rgba(186,230,253,0.4); letter-spacing:0.4em; text-transform:uppercase; margin-bottom:0.8rem;">Akinsanya Olajide</div>
+      <h1 style="font-family:'Cinzel',Georgia,serif; font-size:clamp(3.5rem,12vw,6.5rem); font-weight:900; line-height:0.95; color:#FFFFFF; margin-bottom:0; text-shadow:0 4px 40px rgba(14,165,233,0.2);">AYODEJI</h1>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:1rem; margin:1.5rem 0;">
+      <div style="width:60px; height:1px; background:linear-gradient(90deg, #F59E0B, transparent);"></div>
+      <span style="font-size:0.55rem; letter-spacing:0.28em; text-transform:uppercase; color:rgba(245,158,11,0.6);">Lagos, Nigeria</span>
+      <div style="width:60px; height:1px; background:linear-gradient(90deg, transparent, rgba(14,165,233,0.4));"></div>
+    </div>
+
+    <p style="font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(1rem,3.5vw,1.25rem); font-style:italic; color:rgba(186,230,253,0.82); line-height:1.85; margin-bottom:2.5rem; max-width:480px;">Raising Minstrels to Host His Presence,<br>Restoring Youth to Their Identity in Christ</p>
+
+    <div style="display:flex; align-items:flex-end; gap:2.5rem; flex-wrap:wrap; margin-bottom:3rem;">
+      <div style="position:relative; flex-shrink:0;">
+        <div style="position:absolute; inset:-5px; border-radius:4px; background:linear-gradient(145deg, rgba(14,165,233,0.25), rgba(245,158,11,0.15)); z-index:0;"></div>
+        <img src="data:image/jpeg;base64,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" alt="Akinsanya Olajide Ayodeji" style="width:175px; height:210px; object-fit:cover; object-position:top; border-radius:3px; display:block; position:relative; z-index:1; border:2px solid rgba(14,165,233,0.3); box-shadow:0 20px 60px rgba(0,0,0,0.7);">
+        <div style="position:absolute; top:-4px; left:-4px; width:18px; height:18px; border-top:2px solid #F59E0B; border-left:2px solid #F59E0B; z-index:2;"></div>
+        <div style="position:absolute; top:-4px; right:-4px; width:18px; height:18px; border-top:2px solid #F59E0B; border-right:2px solid #F59E0B; z-index:2;"></div>
+        <div style="position:absolute; bottom:-4px; left:-4px; width:18px; height:18px; border-bottom:2px solid #F59E0B; border-left:2px solid #F59E0B; z-index:2;"></div>
+        <div style="position:absolute; bottom:-4px; right:-4px; width:18px; height:18px; border-bottom:2px solid #F59E0B; border-right:2px solid #F59E0B; z-index:2;"></div>
+      </div>
+
+      <div style="flex:1; min-width:200px;">
+        <div style="display:flex; gap:2rem; margin-bottom:2rem; flex-wrap:wrap;">
+          <div style="border-left:2px solid #0EA5E9; padding-left:1rem;">
+            <div style="font-family:'Cinzel',Georgia,serif; font-size:2rem; font-weight:700; color:#0EA5E9; line-height:1;">3</div>
+            <div style="font-size:0.58rem; letter-spacing:0.15em; text-transform:uppercase; color:#94A3B8; margin-top:0.3rem;">Core Mandates</div>
+          </div>
+          <div style="border-left:2px solid #F59E0B; padding-left:1rem;">
+            <div style="font-family:'Cinzel',Georgia,serif; font-size:2rem; font-weight:700; color:#F59E0B; line-height:1;">3+</div>
+            <div style="font-size:0.58rem; letter-spacing:0.15em; text-transform:uppercase; color:#94A3B8; margin-top:0.3rem;">Sites Built</div>
+          </div>
+          <div style="border-left:2px solid rgba(186,230,253,0.3); padding-left:1rem;">
+            <div style="font-family:'Cinzel',Georgia,serif; font-size:2rem; font-weight:700; color:#BAE6FD; line-height:1;">&#x221E;</div>
+            <div style="font-size:0.58rem; letter-spacing:0.15em; text-transform:uppercase; color:#94A3B8; margin-top:0.3rem;">Lives to Transform</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:0.8rem; flex-wrap:wrap;">
+          <a href="#work" style="padding:0.9rem 1.8rem; background:linear-gradient(135deg,#0EA5E9,#0369A1); color:white; border:none; border-radius:3px; font-size:0.68rem; font-weight:900; letter-spacing:0.15em; text-transform:uppercase; text-decoration:none; display:inline-block; box-shadow:0 6px 25px rgba(14,165,233,0.35);">Read My Writings</a>
+          <a href="#contact" style="padding:0.9rem 1.8rem; background:transparent; color:#BAE6FD; border:1px solid rgba(14,165,233,0.4); border-radius:3px; font-size:0.68rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; text-decoration:none; display:inline-block;">Connect With Me</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:0; border:1px solid rgba(14,165,233,0.12); border-radius:4px; overflow:hidden; flex-wrap:wrap;">
+      <div style="flex:1; min-width:130px; padding:1rem 1.2rem; border-right:1px solid rgba(14,165,233,0.1); background:rgba(14,165,233,0.04);">
+        <div style="font-size:1rem; margin-bottom:0.3rem;">&#x270D;</div>
+        <div style="font-size:0.65rem; font-weight:700; color:#FFFFFF; margin-bottom:0.2rem;">Faith-Based Writer</div>
+        <div style="font-size:0.58rem; color:#94A3B8;">Wisdom &amp; Prophetic Content</div>
+      </div>
+      <div style="flex:1; min-width:130px; padding:1rem 1.2rem; border-right:1px solid rgba(14,165,233,0.1); background:rgba(14,165,233,0.04);">
+        <div style="font-size:1rem; margin-bottom:0.3rem;">&#x1F3B5;</div>
+        <div style="font-size:0.65rem; font-weight:700; color:#FFFFFF; margin-bottom:0.2rem;">Minstrel Coach</div>
+        <div style="font-size:0.58rem; color:#94A3B8;">Raising Prophetic Minstrels</div>
+      </div>
+      <div style="flex:1; min-width:130px; padding:1rem 1.2rem; border-right:1px solid rgba(14,165,233,0.1); background:rgba(14,165,233,0.04);">
+        <div style="font-size:1rem; margin-bottom:0.3rem;">&#x270F;</div>
+        <div style="font-size:0.65rem; font-weight:700; color:#FFFFFF; margin-bottom:0.2rem;">Ghostwriter</div>
+        <div style="font-size:0.58rem; color:#94A3B8;">For Ministers &amp; Faith Leaders</div>
+      </div>
+      <div style="flex:1; min-width:130px; padding:1rem 1.2rem; background:rgba(14,165,233,0.04);">
+        <div style="font-size:1rem; margin-bottom:0.3rem;">&#x1F4BC;</div>
+        <div style="font-size:0.65rem; font-weight:700; color:#FFFFFF; margin-bottom:0.2rem;">Portfolio Builder</div>
+        <div style="font-size:0.58rem; color:#94A3B8;">Professional Portfolios</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="section-label">Who I Am</p>
+        <h2 class="section-title">A Voice Raised for This Generation</h2>
+        <div class="divider"></div>
+        <div class="mission-block">
+          <p class="mission-label">Mission Statement</p>
+          <p class="mission-text">To raise minstrels who host the presence of God. To restore youth to their original identity in Christ.</p>
+        </div>
+      </div>
+      <div class="about-bio reveal">
+        <p>I am a faith-based writer and teacher passionate about raising a generation of youth who walk in wisdom, purpose, and spiritual depth.</p>
+        <p>My core mandate is raising minstrels to host the presence of God and restoring youth to their original identity in Christ. Through teaching about the prophetic minstrels, through writings, and mentorship, I share wisdom that helps young people grow spiritually, develop strong character, and respond boldly to the assignments God places on their lives.</p>
+        <p>My work focuses on spiritual growth, courage, obedience to divine instruction, identity in Christ, and building a life that reflects God's purpose.</p>
+        <p>I believe everything that stands is built on wisdom. Scripture tells us, wisdom builds a house. Every life, every family, every calling is shaped and structured by wisdom. My deepest aim, in every interaction, every writing, and every conversation, is that lives are built, structured, and given clear direction. Not just inspired, but actually built.</p>
+        <div style="margin-top: 1.5rem;">
+          <p style="font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.4rem;">Education</p>
+          <p style="font-weight: 700; color: var(--light-sky);">Tai Solarin University of Education</p>
+          <p style="font-size: 0.87rem; color: var(--text-muted);">B.Sc. Library and Information Science</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section id="book">
+  <div class="container">
+    <div class="book-inner">
+      <div class="book-cover reveal">
+        <span class="book-cover-icon">&#x1F4D6;</span>
+        <div class="book-coming">Coming Mid 2026</div>
+        <div class="book-title-text">THE PROPHETIC <span>MINSTREL:</span><br>UNLEASHING THE POWER OF WORSHIP</div>
+        <div class="book-tagline-text">A Minstrel's guide to hosting God's presence</div>
+        <div class="book-author">By Akinsanya Olajide Ayodeji</div>
+      </div>
+      <div class="reveal">
+        <p class="section-label">Upcoming Book</p>
+        <h2 class="section-title">A Manual for Hosting God's Presence</h2>
+        <div class="divider"></div>
+        <p class="book-desc"><strong>This is not a book about music.</strong> It is a manual for hosting God's Presence.</p>
+        <p class="book-desc">For the minstrel tired of performance. For the worshiper who longs for more than applause. For the vessel who desires to see chains break and glory revealed through yielded sound.</p>
+        <p class="book-desc">Within these pages, you will uncover the discipline, consecration, and intimacy required to carry His weight. You will learn how to move from singing about Him to truly hosting Him.</p>
+        <p class="book-desc"><strong>Once you know, you cannot un-know. By the time you finish, you will never minister the same way again.</strong></p>
+        <div class="book-notify">
+          <a href="https://wa.me/2349037382429?text=Hello%20Ayodeji%20Akinsanya%2C%20I%20came%20across%20your%20portfolio%20and%20I%20would%20love%20to%20be%20notified%20when%20The%20Prophetic%20Minstrel%20is%20available." target="_blank" class="btn-gold">&#x1F514; Notify Me When Available</a>
+          <p>Send a message to be the first to know when the book launches.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WRITINGS -->
+<section id="work" style="background:var(--ink); padding:5rem 0;">
+  <div class="container">
+    <p class="section-label reveal">My Writings</p>
+    <h2 class="section-title reveal">Words That Carry<br>the Presence of God</h2>
+    <div class="divider reveal"></div>
+    <p class="reveal" style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.05rem; font-style:italic; color:rgba(186,230,253,0.72); line-height:1.9; margin-bottom:3rem; max-width:580px;">These are not motivational pieces. They are prophetic writings, crafted to shift consciousness, build spiritual awareness, and carry the weight of God's presence.</p>
+
+    <div class="reveal" style="background:linear-gradient(135deg, rgba(14,165,233,0.07), rgba(3,105,161,0.03)); border:1px solid rgba(14,165,233,0.18); border-radius:6px; overflow:hidden; margin-bottom:1.5rem; position:relative;">
+      <div style="position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, #0EA5E9, #F59E0B, transparent);"></div>
+      <div style="padding:2.5rem 2rem;">
+        <div style="display:flex; align-items:flex-start; gap:1rem; margin-bottom:1.5rem; flex-wrap:wrap;">
+          <span style="font-family:'Cinzel',Georgia,serif; font-size:3.5rem; font-weight:700; color:rgba(14,165,233,0.15); line-height:1; flex-shrink:0;">01</span>
+          <div>
+            <div style="font-size:0.58rem; letter-spacing:0.22em; text-transform:uppercase; color:#F59E0B; font-weight:700; margin-bottom:0.4rem;">On Consciousness &amp; Ministration</div>
+            <h3 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.35rem; font-weight:700; color:#FFFFFF; line-height:1.3;">You Will Not Manifest What You Practiced.<br>You Will Manifest What You Are Deeply Aware Of.</h3>
+          </div>
+        </div>
+        <div style="border-left:2px solid rgba(14,165,233,0.3); padding-left:1.5rem; margin-bottom:1.5rem;">
+          <p style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.05rem; font-style:italic; color:#BAE6FD; line-height:1.9; margin-bottom:1rem;">Many minstrels enter a ministration hoping God will move. That's already the problem.</p>
+          <p style="font-size:0.88rem; line-height:2; color:rgba(186,230,253,0.78); margin-bottom:0.8rem;">A minstrel does not step out hoping something will happen. He steps out with a formed consciousness. And your consciousness will always determine your outcome. If you are unsure within yourself, you will minister like someone trying to "trigger" God. But God is not triggered. He responds to alignment and awareness.</p>
+          <p style="font-size:0.88rem; line-height:2; color:rgba(186,230,253,0.78); margin-bottom:0.8rem;">One is trying to get God to move. The other is ministering from the awareness that He is already present and ready. That awareness changes everything. It affects your boldness. It affects your sound. It affects your flow.</p>
+          <p style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1rem; font-style:italic; color:#FDE68A; line-height:1.85;">So when you stand to minister next time, don't just prepare songs. Prepare your consciousness.</p>
+        </div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <span style="font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:#0EA5E9; background:rgba(14,165,233,0.1); padding:0.28rem 0.8rem; border-radius:100px; border:1px solid rgba(14,165,233,0.2);">Consciousness</span>
+          <span style="font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:#0EA5E9; background:rgba(14,165,233,0.1); padding:0.28rem 0.8rem; border-radius:100px; border:1px solid rgba(14,165,233,0.2);">Minstrels</span>
+          <span style="font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:#0EA5E9; background:rgba(14,165,233,0.1); padding:0.28rem 0.8rem; border-radius:100px; border:1px solid rgba(14,165,233,0.2);">Presence</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="background:linear-gradient(135deg, rgba(245,158,11,0.07), rgba(245,158,11,0.02)); border:1px solid rgba(245,158,11,0.2); border-radius:6px; overflow:hidden; margin-bottom:1.5rem; position:relative;">
+      <div style="position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, #F59E0B, transparent);"></div>
+      <div style="padding:2.5rem 2rem;">
+        <div style="display:flex; align-items:flex-start; gap:1rem; margin-bottom:1.5rem; flex-wrap:wrap;">
+          <span style="font-family:'Cinzel',Georgia,serif; font-size:3.5rem; font-weight:700; color:rgba(245,158,11,0.15); line-height:1; flex-shrink:0;">02</span>
+          <div>
+            <div style="font-size:0.58rem; letter-spacing:0.22em; text-transform:uppercase; color:#F59E0B; font-weight:700; margin-bottom:0.4rem;">On the Prophetic Standard</div>
+            <h3 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.35rem; font-weight:700; color:#FFFFFF; line-height:1.3;">Bring Me a Minstrel,<br>A Lost Standard Restored</h3>
+          </div>
+        </div>
+        <div style="border-left:2px solid rgba(245,158,11,0.3); padding-left:1.5rem; margin-bottom:1.5rem;">
+          <p style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.05rem; font-style:italic; color:#FDE68A; line-height:1.9; margin-bottom:1rem;">In those days, a minstrel was already expected to be a carrier of God's presence.</p>
+          <p style="font-size:0.88rem; line-height:2; color:rgba(186,230,253,0.78); margin-bottom:0.8rem;">The minstrel created an atmosphere, and in that atmosphere, God moved. In a generation where many can produce sound, what sets a minstrel apart is not volume or skill. It is the ability to carry an atmosphere where God's hand can rest upon His people.</p>
+          <p style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1rem; font-style:italic; color:#FDE68A; line-height:1.85;">When a minstrel truly ministers, the sound becomes a doorway for the presence of God.</p>
+        </div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <span style="font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:#F59E0B; background:rgba(245,158,11,0.1); padding:0.28rem 0.8rem; border-radius:100px; border:1px solid rgba(245,158,11,0.2);">Minstrels</span>
+          <span style="font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:#F59E0B; background:rgba(245,158,11,0.1); padding:0.28rem 0.8rem; border-radius:100px; border:1px solid rgba(245,158,11,0.2);">Presence</span>
+          <span style="font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:#F59E0B; background:rgba(245,158,11,0.1); padding:0.28rem 0.8rem; border-radius:100px; border:1px solid rgba(245,158,11,0.2);">Standard</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr; gap:1.5rem;">
+      <div class="reveal" style="background:rgba(14,165,233,0.04); border:1px solid rgba(14,165,233,0.12); border-radius:6px; overflow:hidden; position:relative;">
+        <div style="position:absolute; top:0; left:0; bottom:0; width:2px; background:linear-gradient(180deg, #0EA5E9, transparent);"></div>
+        <div style="padding:2rem 2rem 2rem 2.5rem;">
+          <div style="font-size:0.58rem; letter-spacing:0.22em; text-transform:uppercase; color:#0EA5E9; font-weight:700; margin-bottom:0.6rem;">On Truth &amp; Power</div>
+          <span style="font-family:'Cinzel',Georgia,serif; font-size:2.5rem; font-weight:700; color:rgba(14,165,233,0.15); line-height:1; display:block; margin-bottom:0.5rem;">03</span>
+          <h3 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.15rem; font-weight:700; color:#FFFFFF; line-height:1.35; margin-bottom:1.2rem;">The Difference Between Noise and Power Is Light. Go for Truth.</h3>
+          <p style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1rem; font-style:italic; color:#BAE6FD; line-height:1.9; margin-bottom:0.8rem;">Many people think it is just "grace" that makes a minstrel's ministration powerful. That is not entirely true.</p>
+          <p style="font-size:0.85rem; line-height:2; color:rgba(186,230,253,0.75); margin-bottom:0.8rem;">It is truth. "And ye shall know the truth, and the truth shall make you free." Not the truth you have heard. The truth you know. The truth you have become conscious of. Be conscious that God is with you. Not as an idea. As a reality. As a present, living presence.</p>
+          <p style="font-family:'Cormorant Garamond',Georgia,serif; font-size:0.95rem; font-style:italic; color:#BAE6FD; line-height:1.85;">One truth truly known can change everything about your ministration.</p>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:1.2rem;">
+            <span style="font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:#0EA5E9; background:rgba(14,165,233,0.1); padding:0.28rem 0.8rem; border-radius:100px; border:1px solid rgba(14,165,233,0.2);">Truth</span>
+            <span style="font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:#0EA5E9; background:rgba(14,165,233,0.1); padding:0.28rem 0.8rem; border-radius:100px; border:1px solid rgba(14,165,233,0.2);">Consciousness</span>
+            <span style="font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:#0EA5E9; background:rgba(14,165,233,0.1); padding:0.28rem 0.8rem; border-radius:100px; border:1px solid rgba(14,165,233,0.2);">Power</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal" style="background:rgba(14,165,233,0.04); border:1px solid rgba(14,165,233,0.12); border-radius:6px; overflow:hidden; position:relative;">
+        <div style="position:absolute; top:0; left:0; bottom:0; width:2px; background:linear-gradient(180deg, #F59E0B, transparent);"></div>
+        <div style="padding:2rem 2rem 2rem 2.5rem;">
+          <div style="font-size:0.58rem; letter-spacing:0.22em; text-transform:uppercase; color:#F59E0B; font-weight:700; margin-bottom:0.6rem;">On Awareness &amp; Releasing</div>
+          <span style="font-family:'Cinzel',Georgia,serif; font-size:2.5rem; font-weight:700; color:rgba(245,158,11,0.15); line-height:1; display:block; margin-bottom:0.5rem;">04</span>
+          <h3 style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.15rem; font-weight:700; color:#FFFFFF; line-height:1.35; margin-bottom:1.2rem;">"I Am Not Trying to Reach Him. He Is Already Here."</h3>
+          <p style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1rem; font-style:italic; color:#BAE6FD; line-height:1.9; margin-bottom:0.8rem;">As a minstrel, before you minister, there is something you must settle within yourself: God is not far.</p>
+          <p style="font-size:0.85rem; line-height:2; color:rgba(186,230,253,0.75); margin-bottom:0.8rem;">That's why you see minstrels trying to enter. Trying to feel it. Trying to "reach" a point. So the first part of their ministration becomes a struggle. But when this is settled within you, everything changes. You don't step out trying to get God's attention. You are not guessing. You are not begging. You are not performing. You are responding.</p>
+          <p style="font-family:'Cormorant Garamond',Georgia,serif; font-size:0.95rem; font-style:italic; color:#FDE68A; line-height:1.85;">Pause and settle this within you before you step out next time.</p>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:1.2rem;">
+            <span style="font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:#0EA5E9; background:rgba(14,165,233,0.1); padding:0.28rem 0.8rem; border-radius:100px; border:1px solid rgba(14,165,233,0.2);">Awareness</span>
+            <span style="font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:#0EA5E9; background:rgba(14,165,233,0.1); padding:0.28rem 0.8rem; border-radius:100px; border:1px solid rgba(14,165,233,0.2);">Releasing</span>
+            <span style="font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase; color:#0EA5E9; background:rgba(14,165,233,0.1); padding:0.28rem 0.8rem; border-radius:100px; border:1px solid rgba(14,165,233,0.2);">Presence</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GHOSTWRITING -->
+<section id="ghostwriting" style="background: linear-gradient(180deg, #061d2f 0%, var(--ink) 100%); padding: 5rem 0;">
+  <div class="container">
+    <p class="section-label reveal">A Special Assignment</p>
+    <h2 class="section-title reveal">Ghostwriting for Ministers<br>&amp; Faith Leaders</h2>
+    <div class="divider reveal"></div>
+    <div class="reveal" style="background:linear-gradient(135deg, rgba(14,165,233,0.08), rgba(14,165,233,0.03)); border:1px solid rgba(14,165,233,0.25); border-radius:6px; padding:2.5rem; position:relative; overflow:hidden;">
+      <div style="position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--sky), transparent, var(--sky));"></div>
+      <div style="font-size:1.5rem; margin-bottom:1rem;">&#x270F;</div>
+      <div style="font-family:Georgia,serif; font-size:1.1rem; font-weight:700; color:var(--white); margin-bottom:0.4rem;">Ghostwriting for Ministers &amp; Faith Leaders</div>
+      <div style="font-size:0.65rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--sky); margin-bottom:1.2rem; font-weight:700;">Voice Notes, Ideas &amp; Rough Drafts Welcome</div>
+      <p style="font-family:Georgia,serif; font-style:italic; font-size:1.2rem; color:var(--light-sky); margin-bottom:1.2rem;">You carry the message. I carry the pen.</p>
+      <p style="font-size:0.95rem; line-height:1.9; color:rgba(186,230,253,0.82); margin-bottom:1.5rem;">I help ministers and faith leaders transform their ideas, voice notes, and rough thoughts into powerful, polished written content, crafted in their voice and shaped for their audience. Whether you have an audio recording, a few bullet points, or just a vision in your heart, I will turn it into writing that carries the weight of what God has placed within you.</p>
+      <a href="https://wa.me/2349037382429?text=Hello%20Ayodeji%20Akinsanya%2C%20I%20came%20across%20your%20portfolio%20and%20I%20would%20love%20to%20discuss%20your%20ghostwriting%20services." target="_blank" class="btn-primary">&#x270F; Let's Work Together</a>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" style="background: var(--ink); padding: 0 0 5rem 0;">
+  <div class="container">
+    <p class="section-label reveal">Portfolio Design &amp; Development</p>
+    <h2 class="section-title reveal">Building What<br>Represents You</h2>
+    <div class="divider reveal"></div>
+    <div class="reveal" style="background:linear-gradient(135deg, rgba(245,158,11,0.08), rgba(245,158,11,0.03)); border:1px solid rgba(245,158,11,0.25); border-radius:6px; padding:2.5rem; position:relative; overflow:hidden;">
+      <div style="position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--gold), transparent, var(--gold));"></div>
+      <div style="font-size:1.5rem; margin-bottom:1rem;">&#x1F4BC;</div>
+      <div style="font-family:Georgia,serif; font-size:1.1rem; font-weight:700; color:var(--white); margin-bottom:0.4rem;">Portfolio Design &amp; Development</div>
+      <div style="font-size:0.65rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold); margin-bottom:1.2rem; font-weight:700;">For Individuals, Ministers &amp; Organizations</div>
+      <p style="font-size:0.95rem; line-height:1.9; color:rgba(186,230,253,0.82); margin-bottom:1.5rem;">I help people and organizations build solid, professional portfolios that represent them powerfully and credibly. Whether you are a minister, a creative, a professional, or an organization, I will work with you to craft a portfolio that tells your story, showcases your work, and opens doors.</p>
+      <p style="font-family:Georgia,serif; font-style:italic; font-size:1rem; color:var(--gold-light); margin-bottom:1.5rem;">Reach out and let us build something that represents you well.</p>
+      <a href="https://wa.me/2349037382429?text=Hello%20Ayodeji%20Akinsanya%2C%20I%20came%20across%20your%20portfolio%20and%20I%20am%20interested%20in%20your%20portfolio%20design%20service." target="_blank" class="btn-gold">&#x1F4F1; Enquire on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- MY WORKS -->
+<section id="works" style="background:linear-gradient(180deg, #061d2f 0%, var(--ink) 100%); padding:5rem 0; position:relative;">
+  <div style="position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg, transparent, rgba(14,165,233,0.3), transparent);"></div>
+  <div class="container">
+    <p class="section-label reveal">My Works</p>
+    <h2 class="section-title reveal">Portfolios I Have Built</h2>
+    <div class="divider reveal"></div>
+    <p class="reveal" style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.05rem; font-style:italic; color:rgba(186,230,253,0.72); line-height:1.9; margin-bottom:3rem; max-width:600px;">Every portfolio I build is crafted with care, purpose, and professional excellence. Here is a sample of what has been delivered.</p>
+
+    <div class="reveal" style="margin-bottom:2rem;">
+      <div style="background:linear-gradient(135deg, rgba(14,165,233,0.06), rgba(3,105,161,0.03)); border:1px solid rgba(14,165,233,0.15); border-radius:6px; overflow:hidden; position:relative;">
+        <div style="position:absolute; top:0; left:0; bottom:0; width:3px; background:linear-gradient(180deg, #0EA5E9, #F59E0B);"></div>
+        <div style="padding:2.5rem 2rem 2.5rem 2.8rem;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem;">
+            <div>
+              <div style="display:flex; align-items:center; gap:0.8rem; margin-bottom:0.6rem;">
+                <span style="font-size:0.55rem; letter-spacing:0.25em; text-transform:uppercase; color:#F59E0B; font-weight:700; background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.25); padding:0.25rem 0.8rem; border-radius:100px;">Church Website</span>
+                <span style="font-size:0.55rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(186,230,253,0.35);">Project 01</span>
+              </div>
+              <h3 style="font-family:'Cinzel',Georgia,serif; font-size:1.15rem; font-weight:700; color:#FFFFFF; line-height:1.3; margin-bottom:0.3rem;">RCCG Hope of Glory Parish</h3>
+              <p style="font-size:0.75rem; color:rgba(186,230,253,0.5);">Ikotun, Lagos</p>
+            </div>
+            <div style="font-family:'Cinzel',Georgia,serif; font-size:2.5rem; font-weight:700; color:rgba(14,165,233,0.1); line-height:1;">01</div>
+          </div>
+          <p style="font-size:0.88rem; line-height:1.95; color:rgba(186,230,253,0.75); margin-bottom:1.5rem; max-width:580px;">A full professional church website featuring church information, pastor profiles, sermons section, testimonies, prayer routing, and a Kingdom Marketplace advertising section.</p>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.8rem;">
+            <span style="font-size:0.55rem; letter-spacing:0.12em; text-transform:uppercase; color:#0EA5E9; background:rgba(14,165,233,0.08); padding:0.25rem 0.7rem; border-radius:100px; border:1px solid rgba(14,165,233,0.18);">HTML</span>
+            <span style="font-size:0.55rem; letter-spacing:0.12em; text-transform:uppercase; color:#0EA5E9; background:rgba(14,165,233,0.08); padding:0.25rem 0.7rem; border-radius:100px; border:1px solid rgba(14,165,233,0.18);">Church Website</span>
+            <span style="font-size:0.55rem; letter-spacing:0.12em; text-transform:uppercase; color:#0EA5E9; background:rgba(14,165,233,0.08); padding:0.25rem 0.7rem; border-radius:100px; border:1px solid rgba(14,165,233,0.18);">Netlify</span>
+          </div>
+          <a href="https://rccg-hope-of-glory.netlify.app" target="_blank" style="display:inline-flex; align-items:center; gap:0.6rem; border:1px solid rgba(14,165,233,0.35); background:rgba(14,165,233,0.08); padding:0.75rem 1.6rem; border-radius:3px; font-size:0.62rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#BAE6FD; text-decoration:none;">&#x1F517; View Live Site &nbsp;&#x2192;</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr; gap:1.5rem; margin-bottom:2.5rem;">
+      <div class="reveal" style="background:linear-gradient(135deg, rgba(245,158,11,0.05), rgba(245,158,11,0.02)); border:1px solid rgba(245,158,11,0.15); border-radius:6px; overflow:hidden; position:relative;">
+        <div style="position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, #F59E0B, transparent);"></div>
+        <div style="padding:2rem 1.8rem;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem;">
+            <span style="font-size:0.55rem; letter-spacing:0.22em; text-transform:uppercase; color:#F59E0B; font-weight:700; background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.22); padding:0.22rem 0.7rem; border-radius:100px;">Personal Portfolio</span>
+            <span style="font-family:'Cinzel',Georgia,serif; font-size:2rem; font-weight:700; color:rgba(245,158,11,0.12); line-height:1;">02</span>
+          </div>
+          <h3 style="font-family:'Cinzel',Georgia,serif; font-size:1.05rem; font-weight:700; color:#FFFFFF; margin-bottom:0.3rem;">Princewill Nkwocha</h3>
+          <p style="font-size:0.72rem; color:rgba(186,230,253,0.5); margin-bottom:1rem;">Pastor, Real Estate &amp; CRM Specialist</p>
+          <p style="font-size:0.85rem; line-height:1.9; color:rgba(186,230,253,0.72); margin-bottom:1.5rem;">A professional personal portfolio showcasing his work as a Pastor, Real Estate professional, and CRM Specialist. Dark theme with gold accents, deployed on GitHub Pages.</p>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.5rem;">
+            <span style="font-size:0.55rem; letter-spacing:0.12em; text-transform:uppercase; color:#F59E0B; background:rgba(245,158,11,0.08); padding:0.22rem 0.65rem; border-radius:100px; border:1px solid rgba(245,158,11,0.18);">HTML</span>
+            <span style="font-size:0.55rem; letter-spacing:0.12em; text-transform:uppercase; color:#F59E0B; background:rgba(245,158,11,0.08); padding:0.22rem 0.65rem; border-radius:100px; border:1px solid rgba(245,158,11,0.18);">GitHub Pages</span>
+          </div>
+          <a href="https://portfolio5747.github.io/princewill-nkwocha/" target="_blank" style="display:inline-flex; align-items:center; gap:0.5rem; border:1px solid rgba(245,158,11,0.3); background:rgba(245,158,11,0.06); padding:0.7rem 1.4rem; border-radius:3px; font-size:0.6rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:#FDE68A; text-decoration:none;">&#x1F517; View Live Site &nbsp;&#x2192;</a>
+        </div>
+      </div>
+
+      <div class="reveal" style="background:linear-gradient(135deg, rgba(14,165,233,0.05), rgba(14,165,233,0.02)); border:1px solid rgba(14,165,233,0.15); border-radius:6px; overflow:hidden; position:relative;">
+        <div style="position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, #0EA5E9, transparent);"></div>
+        <div style="padding:2rem 1.8rem;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem;">
+            <span style="font-size:0.55rem; letter-spacing:0.22em; text-transform:uppercase; color:#0EA5E9; font-weight:700; background:rgba(14,165,233,0.1); border:1px solid rgba(14,165,233,0.22); padding:0.22rem 0.7rem; border-radius:100px;">Personal Portfolio</span>
+            <span style="font-family:'Cinzel',Georgia,serif; font-size:2rem; font-weight:700; color:rgba(14,165,233,0.12); line-height:1;">03</span>
+          </div>
+          <h3 style="font-family:'Cinzel',Georgia,serif; font-size:1.05rem; font-weight:700; color:#FFFFFF; margin-bottom:0.3rem;">Samson Oluwatosin Adeleye</h3>
+          <p style="font-size:0.72rem; color:rgba(186,230,253,0.5); margin-bottom:1rem;">Compliance &amp; Risk Management Professional</p>
+          <p style="font-size:0.85rem; line-height:1.9; color:rgba(186,230,253,0.72); margin-bottom:1.5rem;">A sleek professional portfolio showcasing expertise in Compliance and Risk Management, featuring a premium dark design and splash screen entry.</p>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.5rem;">
+            <span style="font-size:0.55rem; letter-spacing:0.12em; text-transform:uppercase; color:#0EA5E9; background:rgba(14,165,233,0.08); padding:0.22rem 0.65rem; border-radius:100px; border:1px solid rgba(14,165,233,0.18);">HTML</span>
+            <span style="font-size:0.55rem; letter-spacing:0.12em; text-transform:uppercase; color:#0EA5E9; background:rgba(14,165,233,0.08); padding:0.22rem 0.65rem; border-radius:100px; border:1px solid rgba(14,165,233,0.18);">Netlify</span>
+          </div>
+          <a href="https://samson-adeleye.netlify.app" target="_blank" style="display:inline-flex; align-items:center; gap:0.5rem; border:1px solid rgba(14,165,233,0.3); background:rgba(14,165,233,0.06); padding:0.7rem 1.4rem; border-radius:3px; font-size:0.6rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:#BAE6FD; text-decoration:none;">&#x1F517; View Live Site &nbsp;&#x2192;</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="text-align:center; padding:2.5rem 2rem; background:rgba(14,165,233,0.03); border:1px solid rgba(14,165,233,0.12); border-radius:6px; position:relative;">
+      <div style="position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg, transparent, rgba(245,158,11,0.3), transparent);"></div>
+      <p style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.1rem; font-style:italic; color:rgba(186,230,253,0.75); line-height:1.8; margin-bottom:1.5rem;">Want a portfolio that represents you powerfully?<br>Let us build something excellent together.</p>
+      <a href="https://wa.me/2349037382429?text=Hello%20Ayodeji%20Akinsanya%2C%20I%20came%20across%20your%20portfolio%20and%20I%20am%20interested%20in%20your%20portfolio%20design%20service." target="_blank" style="display:inline-flex; align-items:center; gap:0.6rem; background:linear-gradient(135deg,#0EA5E9,#0369A1); color:white; padding:0.9rem 2.2rem; border-radius:3px; font-size:0.68rem; font-weight:900; letter-spacing:0.16em; text-transform:uppercase; text-decoration:none; box-shadow:0 6px 25px rgba(14,165,233,0.3);">&#x1F4F1; Let's Build Yours</a>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label reveal">What I Carry</p>
+    <h2 class="section-title reveal">Core Gifts &amp; Abilities</h2>
+    <div class="divider reveal"></div>
+    <div class="skills-grid">
+      <div class="skill-card reveal"><div class="skill-icon">&#x270D;</div><div class="skill-name">Faith-Based Writing &amp; Storytelling</div><div class="skill-type">Core Skill</div></div>
+      <div class="skill-card reveal"><div class="skill-icon">&#x1F4D6;</div><div class="skill-name">Teaching Spiritual Principles</div><div class="skill-type">Core Skill</div></div>
+      <div class="skill-card reveal"><div class="skill-icon">&#x1F64F;</div><div class="skill-name">Wisdom Mentorship</div><div class="skill-type">Core Skill</div></div>
+      <div class="skill-card reveal"><div class="skill-icon">&#x1F525;</div><div class="skill-name">Faith-Based Content Creation</div><div class="skill-type">Core Skill</div></div>
+      <div class="skill-card reveal"><div class="skill-icon">&#x1F4A1;</div><div class="skill-name">Biblical Reflection &amp; Insight</div><div class="skill-type">Core Skill</div></div>
+      <div class="skill-card reveal"><div class="skill-icon">&#x1F3AF;</div><div class="skill-name">Spiritual Discernment</div><div class="skill-type">Soft Skill</div></div>
+      <div class="skill-card reveal"><div class="skill-icon">&#x1F5E3;</div><div class="skill-name">Communication &amp; Speaking</div><div class="skill-type">Soft Skill</div></div>
+      <div class="skill-card reveal"><div class="skill-icon">&#x1F9ED;</div><div class="skill-name">Mentoring &amp; Leadership</div><div class="skill-type">Soft Skill</div></div>
+      <div class="skill-card reveal"><div class="skill-icon">&#x1F30A;</div><div class="skill-name">Deep Thinking &amp; Reflection</div><div class="skill-type">Soft Skill</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <p class="section-label reveal">My Ministry Work</p>
+    <h2 class="section-title reveal">Three Pillars of<br>My Calling</h2>
+    <div class="divider reveal"></div>
+    <div class="services-grid">
+      <div class="service-card full-width reveal">
+        <div class="service-num">01</div>
+        <div class="service-icon">&#x270D;</div>
+        <div class="service-title">Faith-Based Wisdom Writing</div>
+        <div class="service-role">Writer &amp; Content Creator &middot; Platform: Facebook</div>
+        <p class="service-desc">I create thought-provoking written content focused on spiritual growth, courage, identity in Christ, and obedience to divine instruction. My writings challenge readers to think deeply, live wisely, and pursue God wholeheartedly.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">02</div>
+        <div class="service-icon">&#x1F3B5;</div>
+        <div class="service-title">Raising Minstrels to Host His Presence</div>
+        <div class="service-role">Vision Bearer, Teacher &amp; Mentor &middot; Workshops, Speaking</div>
+        <p class="service-desc">A vision dedicated to raising a generation of minstrels who understand how to host the presence of God through worship, consecration, and spiritual discipline.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">03</div>
+        <div class="service-icon">&#x1F31F;</div>
+        <div class="service-title">Restoring Youth to Their Identity in Christ</div>
+        <div class="service-role">Teacher &amp; Mentor &middot; 1-on-1 Sessions</div>
+        <p class="service-desc">A teaching and mentoring focus that helps young people rediscover who they are in Christ and live purposefully with wisdom and spiritual clarity. When identity becomes clear, purpose stops feeling distant.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- NEWSLETTER -->
+<section id="newsletter" style="background: linear-gradient(135deg, #0a2d44 0%, #041520 100%); padding: 5rem 0; position: relative; overflow: hidden;">
+  <div style="position:absolute; inset:0; background-image: linear-gradient(rgba(14,165,233,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(14,165,233,0.04) 1px, transparent 1px); background-size: 50px 50px; pointer-events:none;"></div>
+  <div class="container" style="position:relative; z-index:1;">
+    <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto;">
+      <p class="section-label" style="justify-content:center;">Weekly Newsletter</p>
+      <h2 class="section-title">Get Wisdom<br>Delivered to You</h2>
+      <div class="divider" style="margin: 1.2rem auto;"></div>
+      <p style="font-family:Georgia,serif; font-size:1.05rem; font-style:italic; color:rgba(186,230,253,0.8); line-height:1.8; margin-bottom:2rem;">Every week I share a new piece of writing, straight to your inbox. Wisdom that builds. Truth that directs. Words that stay with you.</p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfcXcvInBoFbXK0ouLKpz3ND3Q0v5F6ePBIbUwUnUS2AHzxgg/viewform?usp=publish-editor" target="_blank" class="btn-primary" style="font-size:0.85rem; padding:1rem 2.5rem;">&#x2709; Subscribe to My Newsletter</a>
+      <p style="font-size:0.75rem; color:var(--text-muted); margin-top:1rem;">Free. Once a week. No spam. Just wisdom.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <p class="section-label reveal">Get in Touch</p>
+      <h2 class="section-title reveal">Let's Connect &amp; Walk Together</h2>
+      <div class="divider" style="margin: 1.2rem auto;"></div>
+      <p class="contact-subtitle reveal">Whether you are a minstrel seeking alignment, a young person searching for identity, or a ministry seeking wisdom, reach out. Let us build together.</p>
+      <div class="contact-cards reveal">
+        
+        <a href="https://wa.me/2349037382429" target="_blank" class="contact-card">
+          <div class="contact-card-icon">&#x1F4F1;</div>
+          <div class="contact-card-label">WhatsApp</div>
+          <div class="contact-card-value">+234 903 738 2429</div>
+        </a>
+        <a href="https://www.facebook.com/share/1AekWffYP1/" target="_blank" class="contact-card">
+          <div class="contact-card-icon">&#x1F4D8;</div>
+          <div class="contact-card-label">Facebook Messenger</div>
+          <div class="contact-card-value">Ayodeji Akinsanya</div>
+        </a>
+      </div>
+      <div class="contact-buttons reveal">
+        <a href="https://wa.me/2349037382429?text=Hello%20Ayodeji%20Akinsanya%2C%20I%20came%20across%20your%20portfolio%20and%20I%20would%20love%20to%20connect%20with%20you." target="_blank" class="btn-primary">&#x1F4F1; Message on WhatsApp</a>
+        <a href="https://www.facebook.com/share/1AekWffYP1/" target="_blank" class="btn-outline">&#x1F4D8; Message on Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Akinsanya Olajide Ayodeji &mdash; Faith-Based Writer &amp; Coach to Prophetic Minstrels</div>
+  <div class="footer-copy" style="margin-bottom:0.4rem; color:rgba(186,230,253,0.5);">akinsanyaolajide33&#64;gmail&#46;com</div>
+  <div class="footer-copy">&copy; 2026 &middot; Raising Minstrels &middot; Restoring Identity in Christ</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  document.body.classList.add('js-loaded');
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(e
